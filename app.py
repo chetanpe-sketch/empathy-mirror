@@ -23,5 +23,5 @@ if st.button("Check Empathy"):
         else:
             client = genai.Client(api_key=key)
             prompt = "Explain both sides' feelings kindly and give 2 peaceful replies for this chat: " + chat
-            res = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
+            res = client.models.generate_content(model="gemini-3.1-flash-lite", contents=prompt)
             st.write(res.text)
