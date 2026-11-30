@@ -3,7 +3,9 @@ import streamlit as st
 from google import genai
 
 st.title("The Empathy Mirror")
-key = st.sidebar.text_input("Gemini API Key:", type="password")
+key = os.environ.get("GEMINI_API_KEY", "")
+if key == "":
+    key = st.sidebar.text_input("Gemini API Key:", type="password")
 chat = st.text_area("Paste the chat here:")
 
 if st.button("Check Empathy"):
